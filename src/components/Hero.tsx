@@ -71,27 +71,38 @@ export const Hero = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Coluna esquerda: cards financeiros */}
               <div className="lg:col-span-2 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900">
                     <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 mb-1">
                       <span>Receitas</span>
                       <TrendingUp className="w-4 h-4" />
                     </div>
-                    <p className="text-xl font-bold text-slate-900 dark:text-white">R$ 6.450,00</p>
+                    <p className="text-lg font-bold text-slate-900 dark:text-white">R$ 6.450,00</p>
+                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">Entradas do mês</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900">
+                  <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900">
                     <div className="flex items-center justify-between text-xs text-rose-700 dark:text-rose-400 mb-1">
                       <span>Despesas</span>
                       <TrendingDown className="w-4 h-4" />
                     </div>
-                    <p className="text-xl font-bold text-slate-900 dark:text-white">R$ 2.180,50</p>
+                    <p className="text-lg font-bold text-slate-900 dark:text-white">R$ 2.180,50</p>
+                    <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">A pagar: R$ 450,00</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900">
+                  <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900">
                     <div className="flex items-center justify-between text-xs text-indigo-700 dark:text-indigo-400 mb-1">
-                      <span>Saldo Atual</span>
+                      <span>Em Caixa</span>
                       <Wallet className="w-4 h-4" />
                     </div>
-                    <p className="text-xl font-bold text-slate-900 dark:text-white">R$ 4.269,50</p>
+                    <p className="text-lg font-bold text-slate-900 dark:text-white">R$ 4.719,50</p>
+                    <p className="text-[11px] text-indigo-700/80 dark:text-indigo-400/80 mt-0.5">Previsto: R$ 4.269,50</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900">
+                    <div className="flex items-center justify-between text-xs text-teal-700 dark:text-teal-400 mb-1">
+                      <span>Despesas Pagas</span>
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <p className="text-lg font-bold text-slate-900 dark:text-white">R$ 1.730,50</p>
+                    <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">26,8% • Saúde Boa</p>
                   </div>
                 </div>
 
@@ -100,27 +111,40 @@ export const Hero = () => {
                     Últimos lançamentos automáticos
                   </p>
                   {[
-                    { title: "Supermercado Central", cat: "Alimentação", val: "- R$ 189,40", positive: false },
-                    { title: "Consultoria Design", cat: "Freelance", val: "+ R$ 1.500,00", positive: true },
-                    { title: "Posto Avenida", cat: "Transporte", val: "- R$ 150,00", positive: false },
+                    { title: "Supermercado Central", cat: "Alimentação", val: "- R$ 189,40", positive: false, status: "Paga" },
+                    { title: "Consultoria Design", cat: "Freelance", val: "+ R$ 1.500,00", positive: true, status: "Recebida" },
+                    { title: "Conta de Energia", cat: "Moradia", val: "- R$ 450,00", positive: false, status: "A pagar" },
                   ].map((item, i) => (
                     <div
                       key={i}
                       className="flex items-center justify-between py-2 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-sm"
                     >
-                      <div>
-                        <p className="font-medium text-slate-800 dark:text-slate-100">{item.title}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{item.cat}</p>
+                      <div className="flex items-center gap-2.5">
+                        <div>
+                          <p className="font-medium text-slate-800 dark:text-slate-100">{item.title}</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400">{item.cat}</p>
+                        </div>
                       </div>
-                      <span
-                        className={`font-semibold ${
-                          item.positive
-                            ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-rose-600 dark:text-rose-400"
-                        }`}
-                      >
-                        {item.val}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                            item.status === "A pagar"
+                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                        <span
+                          className={`font-semibold ${
+                            item.positive
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : "text-rose-600 dark:text-rose-400"
+                          }`}
+                        >
+                          {item.val}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>

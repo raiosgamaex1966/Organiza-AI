@@ -43,23 +43,23 @@ export const Features = () => {
     },
     {
       icon: Smartphone,
-      title: "App Instalável no Celular (PWA)",
+      title: "App Instalável (PWA) com Câmera",
       description:
-        "Instale o Organiza-AI direto na tela inicial do Android, iPhone ou PC com 1 clique, com tema Claro e Escuro automático.",
+        "Instale no Android, iPhone ou PC com 1 clique, tema Claro/Escuro automático e botão de câmera para fotografar recibos direto no app.",
       color: "orange",
     },
     {
       icon: BarChart3,
-      title: "Dashboard em Tempo Real",
+      title: "Em Caixa, Pagas e A Pagar",
       description:
-        "Assim que você manda um gasto no WhatsApp, o gráfico e o saldo da tela atualizam na mesma hora sem precisar recarregar a página.",
+        "Veja em tempo real suas Receitas, Despesas Pagas e Contas A Pagar. O saldo Em Caixa mostra exatamente o que você tem em mãos hoje.",
       color: "blue",
     },
     {
       icon: Target,
-      title: "Metas Financeiras e Dívidas",
+      title: "Metas, Dívidas com IA e Relatórios",
       description:
-        "Defina objetivos de economia, acompanhe o progresso visual e mantenha suas faturas e compromissos sempre sob controle.",
+        "Monte planos de quitação de dívidas com Consultor IA, acompanhe metas financeiras e exporte relatórios completos em PDF e Excel (CSV).",
       color: "purple",
     },
     {
