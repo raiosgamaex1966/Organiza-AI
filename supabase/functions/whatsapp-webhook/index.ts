@@ -319,7 +319,7 @@ Mensagem: "${text}"`;
 
 async function salesBotReply(visitorMessage: string, openAiKey: string): Promise<string> {
   const fallback =
-    "👋 Olá! Sou o assistente do *Organiza-AI*.\n\nCom o Organiza-AI você controla despesas, receitas, parcelamentos e lembretes direto pelo WhatsApp (por texto, áudio ou foto de recibo)!\n\n💎 *Planos:*\n• 7 dias grátis para testar\n• Plano Mensal: R$ 29,90/mês\n• Plano Anual: R$ 297,00/ano\n\n🚀 Teste agora mesmo usando nossa *Conta Demonstração* em 1 clique:\nhttps://organiza-ai-roan.vercel.app/login";
+    "👋 Olá! Sou o assistente do *Organiza-AI*.\n\nCom o Organiza-AI você controla despesas, receitas, parcelamentos e lembretes direto pelo WhatsApp (por texto, áudio ou foto de recibo)!\n\n💎 *Planos:*\n• 7 dias grátis para testar\n• Plano Mensal: R$ 47,90/mês\n• Plano Anual: R$ 479,00/ano (2 meses grátis)\n\n🚀 Teste agora mesmo usando nossa *Conta Demonstração* em 1 clique:\nhttps://organiza-ai-roan.vercel.app/login";
 
   if (!openAiKey) return fallback;
 
@@ -343,7 +343,7 @@ Informações do produto:
 - Nome: Organiza-AI (controle financeiro pessoal e empresarial com IA no WhatsApp e Painel Web).
 - Recursos: lança receitas e despesas por texto, áudio ou foto de recibo/nota fiscal; parcelamento automático ("10x de 200"); consulta/cancelamento de lembretes e contas a vencer; aviso diário às 08h no WhatsApp; resumo financeiro mensal todo dia 1º; alerta de orçamento por categoria (80%+); app instalável no celular (PWA) com tema Claro e Escuro; gestão de metas, dívidas, mercado e veículos.
 - Privacidade: cada usuário tem seus dados isolados e criptografados no próprio painel.
-- Planos: 7 dias grátis para testar; Plano Mensal R$ 29,90/mês; Plano Anual R$ 297,00/ano (2 meses grátis).
+- Planos: 7 dias grátis para testar; Plano Mensal R$ 47,90/mês; Plano Anual R$ 479,00/ano (2 meses grátis).
 - Sempre direcione o visitante para testar imediatamente na Conta Demonstração (1 clique, sem precisar cadastrar) ou criar a conta grátis em: https://organiza-ai-roan.vercel.app/login
 Comece sempre sua resposta com "👋 " ou "🤖 ".`,
           },

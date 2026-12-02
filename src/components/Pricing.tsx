@@ -21,7 +21,7 @@ export const Pricing = () => {
     },
     {
       name: "Plano Mensal",
-      price: "R$ 29,90",
+      price: "R$ 47,90",
       period: "/mês",
       description: "Para controle financeiro completo",
       features: [
@@ -36,7 +36,7 @@ export const Pricing = () => {
     },
     {
       name: "Plano Anual",
-      price: "R$ 297",
+      price: "R$ 479",
       period: "/ano",
       description: "Economize 2 meses no ano",
       features: [
