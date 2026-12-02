@@ -10,6 +10,7 @@ export interface Despesa {
   descricao: string;
   valor: number;
   data: string;
+  pago?: boolean;
   created_at: string;
   updated_at: string;
   categorias?: {
@@ -105,7 +106,7 @@ export const useDespesas = () => {
 
   const updateDespesa = async (id: string, updates: Partial<Despesa>) => {
     try {
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from('despesas')
         .update(updates)
         .eq('id', id)
@@ -113,10 +114,27 @@ export const useDespesas = () => {
           *,
           categorias (nome, cor, icone)
         `)
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
-      setDespesas(prev => prev.map(despesa => despesa.id === id ? data : despesa));
+
+      if (!data) {
+        const res = await supabase
+          .from('transacoes')
+          .update(updates)
+          .eq('id', id)
+          .select(`
+            *,
+            categorias (nome, cor, icone)
+          `)
+          .maybeSingle();
+        if (res.error) throw res.error;
+        data = res.data;
+      }
+
+      if (data) {
+        setDespesas(prev => prev.map(despesa => despesa.id === id ? data : despesa));
+      }
       
       toast({
         title: "Despesa atualizada",

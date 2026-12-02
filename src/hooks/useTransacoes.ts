@@ -10,6 +10,7 @@ export interface Transacao {
   descricao: string;
   valor: number;
   data: string;
+  pago?: boolean;
   created_at: string;
   updated_at: string;
   categorias?: {

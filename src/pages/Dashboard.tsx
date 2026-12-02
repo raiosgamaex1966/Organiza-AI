@@ -111,6 +111,9 @@ const Dashboard = () => {
         transacoesFiltradas: [],
         totalReceitas: 0,
         totalDespesas: 0,
+        totalDespesasPagas: 0,
+        totalDespesasAPagar: 0,
+        emCaixa: 0,
         saldoPeriodo: 0,
         percentualDespesas: 0,
       };
@@ -150,13 +153,27 @@ const Dashboard = () => {
       .filter((t) => t.tipo === "receita")
       .reduce((total, transacao) => total + Number(transacao.valor), 0);
 
-    const totalDespesas = transacoesFiltradas
-      .filter((t) => t.tipo === "despesa")
+    const despesasDoPeriodo = transacoesFiltradas.filter(
+      (t) => t.tipo === "despesa"
+    );
+
+    const totalDespesas = despesasDoPeriodo.reduce(
+      (total, transacao) => total + Number(transacao.valor),
+      0
+    );
+
+    const totalDespesasPagas = despesasDoPeriodo
+      .filter((t) => t.pago !== false)
       .reduce((total, transacao) => total + Number(transacao.valor), 0);
 
+    const totalDespesasAPagar = despesasDoPeriodo
+      .filter((t) => t.pago === false)
+      .reduce((total, transacao) => total + Number(transacao.valor), 0);
+
+    const emCaixa = totalReceitas - totalDespesasPagas;
     const saldoPeriodo = totalReceitas - totalDespesas;
     const percentualDespesas =
-      totalReceitas > 0 ? (totalDespesas / totalReceitas) * 100 : 0;
+      totalReceitas > 0 ? (totalDespesasPagas / totalReceitas) * 100 : 0;
 
     return {
       transacoesFiltradas: transacoesFiltradas.sort((a, b) =>
@@ -164,6 +181,9 @@ const Dashboard = () => {
       ),
       totalReceitas,
       totalDespesas,
+      totalDespesasPagas,
+      totalDespesasAPagar,
+      emCaixa,
       saldoPeriodo,
       percentualDespesas,
     };
@@ -173,6 +193,9 @@ const Dashboard = () => {
     transacoesFiltradas,
     totalReceitas,
     totalDespesas,
+    totalDespesasPagas,
+    totalDespesasAPagar,
+    emCaixa,
     saldoPeriodo,
     percentualDespesas,
   } = processedData;
@@ -315,27 +338,40 @@ const Dashboard = () => {
         minimumFractionDigits: 2,
       })}`,
       subtitle:
-        totalDividasEmAberto > 0
-          ? `Dívidas em aberto: R$ ${totalDividasEmAberto.toLocaleString("pt-BR", {
+        totalDespesasAPagar > 0
+          ? `A pagar: R$ ${totalDespesasAPagar.toLocaleString("pt-BR", {
               minimumFractionDigits: 2,
             })}`
-          : `${transacoesFiltradas.filter((t) => t.tipo === "despesa").length} lançamento(s)`,
+          : totalDividasEmAberto > 0
+            ? `Dívidas em aberto: R$ ${totalDividasEmAberto.toLocaleString("pt-BR", {
+                minimumFractionDigits: 2,
+              })}`
+            : "Todas as despesas quitadas",
       changeType: "negative",
       icon: TrendingDown,
     },
     {
-      title: "Saldo do período",
-      value: `R$ ${saldoPeriodo.toLocaleString("pt-BR", {
+      title: "Em Caixa",
+      value: `R$ ${emCaixa.toLocaleString("pt-BR", {
         minimumFractionDigits: 2,
       })}`,
-      subtitle: saldoPeriodo >= 0 ? "Saldo positivo" : "Saldo negativo",
-      changeType: saldoPeriodo >= 0 ? "positive" : "negative",
-      icon: saldoPeriodo >= 0 ? TrendingUp : TrendingDown,
+      subtitle:
+        totalDespesasAPagar > 0
+          ? `Previsto após pagar tudo: R$ ${saldoPeriodo.toLocaleString("pt-BR", {
+              minimumFractionDigits: 2,
+            })}`
+          : emCaixa >= 0
+            ? "Saldo real positivo"
+            : "Saldo real negativo",
+      changeType: emCaixa >= 0 ? "positive" : "negative",
+      icon: DollarSign,
     },
     {
-      title: "Despesas/Receitas",
-      value: `${percentualDespesas.toFixed(1)}%`,
-      badge: "Saúde Financeira",
+      title: "Despesas Pagas",
+      value: `R$ ${totalDespesasPagas.toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+      })}`,
+      badge: `${percentualDespesas.toFixed(1)}% da receita`,
       badgeType:
         percentualDespesas < 80
           ? "good"

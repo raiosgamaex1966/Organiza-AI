@@ -33,6 +33,8 @@ import {
   DollarSign,
   Edit,
   Trash2,
+  CheckCircle2,
+  Clock,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useCategorias } from "@/hooks/useCategorias";
@@ -61,6 +63,7 @@ const Despesas = () => {
     categoria: "",
     data: "",
     tipo: "variavel" as "fixa" | "variavel",
+    pago: true,
   });
 
   const [filtro, setFiltro] = useState("");
@@ -97,6 +100,7 @@ const Despesas = () => {
       valor: parseFloat(novaDespesa.valor),
       categoria_id: categoria?.id,
       data: novaDespesa.data,
+      pago: novaDespesa.pago,
     });
 
     setNovaDespesa({
@@ -105,6 +109,7 @@ const Despesas = () => {
       categoria: "",
       data: "",
       tipo: "variavel",
+      pago: true,
     });
 
     setActiveTab("lista");
@@ -140,6 +145,11 @@ const Despesas = () => {
     await deleteDespesa(id);
   };
 
+  const handleAlternarPago = async (despesa: any) => {
+    const novoStatus = despesa.pago === false;
+    await updateDespesa(despesa.id, { pago: novoStatus });
+  };
+
   const despesasFiltradas = despesas
     .filter((despesa) => {
       const matchDescricao = despesa.descricao
@@ -161,6 +171,12 @@ const Despesas = () => {
     (total, despesa) => total + Number(despesa.valor || 0),
     0
   );
+  const totalPagas = despesasFiltradas
+    .filter((d) => d.pago !== false)
+    .reduce((total, despesa) => total + Number(despesa.valor || 0), 0);
+  const totalAPagar = despesasFiltradas
+    .filter((d) => d.pago === false)
+    .reduce((total, despesa) => total + Number(despesa.valor || 0), 0);
   const categorias = categoriasDespesa.map((c) => c.nome);
 
   const limparFiltros = () => {
@@ -214,13 +230,16 @@ const Despesas = () => {
 
           <Card className="p-4 md:p-6">
             <div className="flex items-center space-x-4">
-              <div className="bg-blue-100 rounded-full p-2 md:p-3">
-                <TrendingDown className="w-5 h-5 md:w-6 md:h-6 text-blue-600" />
+              <div className="bg-emerald-100 rounded-full p-2 md:p-3">
+                <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-emerald-600" />
               </div>
               <div>
-                <p className="text-xs md:text-sm text-gray-600">Despesas</p>
-                <p className="text-lg md:text-2xl font-bold text-gray-900">
-                  {despesas.length}
+                <p className="text-xs md:text-sm text-gray-600">Despesas Pagas</p>
+                <p className="text-lg md:text-2xl font-bold text-emerald-600">
+                  R${" "}
+                  {totalPagas.toLocaleString("pt-BR", {
+                    minimumFractionDigits: 2,
+                  })}
                 </p>
               </div>
             </div>
@@ -228,13 +247,16 @@ const Despesas = () => {
 
           <Card className="p-4 md:p-6">
             <div className="flex items-center space-x-4">
-              <div className="bg-emerald-100 rounded-full p-2 md:p-3">
-                <Calendar className="w-5 h-5 md:w-6 md:h-6 text-emerald-600" />
+              <div className="bg-amber-100 rounded-full p-2 md:p-3">
+                <Clock className="w-5 h-5 md:w-6 md:h-6 text-amber-600" />
               </div>
               <div>
-                <p className="text-xs md:text-sm text-gray-600">Categorias</p>
-                <p className="text-lg md:text-2xl font-bold text-gray-900">
-                  {categoriasDespesa.length}
+                <p className="text-xs md:text-sm text-gray-600">A Pagar</p>
+                <p className="text-lg md:text-2xl font-bold text-amber-600">
+                  R${" "}
+                  {totalAPagar.toLocaleString("pt-BR", {
+                    minimumFractionDigits: 2,
+                  })}
                 </p>
               </div>
             </div>
@@ -327,7 +349,7 @@ const Despesas = () => {
                     <TableRow>
                       <TableHead>Descrição</TableHead>
                       <TableHead>Categoria</TableHead>
-                      <TableHead>Tipo</TableHead>
+                      <TableHead>Status</TableHead>
                       <TableHead>Data</TableHead>
                       <TableHead className="text-right">Valor</TableHead>
                       <TableHead className="text-center">Ações</TableHead>
@@ -343,9 +365,17 @@ const Despesas = () => {
                           {despesa.categorias?.nome || "Sem categoria"}
                         </TableCell>
                         <TableCell>
-                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                            Despesa
-                          </span>
+                          {despesa.pago === false ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                              <Clock className="w-3 h-3" />
+                              A pagar
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                              <CheckCircle2 className="w-3 h-3" />
+                              Paga
+                            </span>
+                          )}
                         </TableCell>
                         <TableCell>
                           {new Date(
@@ -360,6 +390,18 @@ const Despesas = () => {
                         </TableCell>
                         <TableCell className="text-center">
                           <div className="flex items-center justify-center space-x-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleAlternarPago(despesa)}
+                              className={
+                                despesa.pago === false
+                                  ? "h-8 px-2.5 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                                  : "h-8 px-2.5 text-xs text-gray-600 hover:bg-gray-100"
+                              }
+                            >
+                              {despesa.pago === false ? "Quitar" : "Reabrir"}
+                            </Button>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -433,9 +475,15 @@ const Despesas = () => {
                             {despesa.categorias?.nome || "Sem categoria"}
                           </p>
                         </div>
-                        <span className="px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                          Despesa
-                        </span>
+                        {despesa.pago === false ? (
+                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                            A pagar
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                            Paga
+                          </span>
+                        )}
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 text-sm">
@@ -459,6 +507,18 @@ const Despesas = () => {
                       </div>
 
                       <div className="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleAlternarPago(despesa)}
+                          className={
+                            despesa.pago === false
+                              ? "h-8 px-2.5 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                              : "h-8 px-2.5 text-xs text-gray-600 hover:bg-gray-100"
+                          }
+                        >
+                          {despesa.pago === false ? "Quitar" : "Reabrir"}
+                        </Button>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -654,6 +714,36 @@ const Despesas = () => {
                           className="text-emerald-600"
                         />
                         <span>Despesa Variável</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 md:col-span-2">
+                    <Label>Situação do Pagamento</Label>
+                    <div className="flex flex-col sm:flex-row gap-4 sm:space-x-4">
+                      <label className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          name="pago"
+                          checked={novaDespesa.pago === true}
+                          onChange={() =>
+                            setNovaDespesa({ ...novaDespesa, pago: true })
+                          }
+                          className="text-emerald-600"
+                        />
+                        <span>Já foi paga (sai do caixa agora)</span>
+                      </label>
+                      <label className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          name="pago"
+                          checked={novaDespesa.pago === false}
+                          onChange={() =>
+                            setNovaDespesa({ ...novaDespesa, pago: false })
+                          }
+                          className="text-amber-600"
+                        />
+                        <span>A pagar (pendente — só sai do caixa ao quitar)</span>
                       </label>
                     </div>
                   </div>
