@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -13,12 +12,9 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { DemoVideoModal } from "@/components/DemoVideoModal";
 import { OAIIcon } from "@/components/OAIIcon";
 
 export const Hero = () => {
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
-
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-16 md:py-24 transition-colors">
       {/* Glow decorativo */}
@@ -52,14 +48,6 @@ export const Hero = () => {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg px-8 py-6 rounded-xl border-slate-300 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              onClick={() => setIsDemoModalOpen(true)}
-            >
-              Ver Demonstração
-            </Button>
           </div>
 
           {/* Preview interativo do Organiza-AI (sem imagem externa Mordomo) */}
@@ -194,11 +182,6 @@ export const Hero = () => {
           </div>
         </div>
       </div>
-
-      <DemoVideoModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-      />
     </section>
   );
 };
