@@ -91,7 +91,7 @@ const formatarMes = (data: Date) => {
 
 const Dashboard = () => {
   const navigate = useNavigate();
-  const [selectedPeriod, setSelectedPeriod] = useState("mês");
+  const [selectedPeriod, setSelectedPeriod] = useState("mes");
 
   // Usar dados reais dos hooks
   const { transacoes, loading: loadingTransacoes } = useTransacoes();
@@ -212,8 +212,10 @@ const Dashboard = () => {
     return cores.default;
   };
 
-  // Cálculos adicionais
-  const despesasPendentes = totalDespesas * 0.1; // Estimativa
+  // Dívidas pendentes/vencidas reais
+  const totalDividasEmAberto = dividas
+    .filter((divida) => divida.status !== "quitada")
+    .reduce((total, divida) => total + Number(divida.valor_restante || 0), 0);
 
   // Itens com estoque baixo (usar nomes corretos das propriedades)
   const itensEstoqueBaixo = itensMercado.filter(
@@ -303,7 +305,7 @@ const Dashboard = () => {
       value: `R$ ${totalReceitas.toLocaleString("pt-BR", {
         minimumFractionDigits: 2,
       })}`,
-      change: "+12.4%",
+      subtitle: `${transacoesFiltradas.filter((t) => t.tipo === "receita").length} lançamento(s)`,
       changeType: "positive",
       icon: TrendingUp,
     },
@@ -312,10 +314,13 @@ const Dashboard = () => {
       value: `R$ ${totalDespesas.toLocaleString("pt-BR", {
         minimumFractionDigits: 2,
       })}`,
-      subtitle: `Pendente: R$ ${despesasPendentes.toLocaleString("pt-BR", {
-        minimumFractionDigits: 2,
-      })}`,
-      changeType: "neutral",
+      subtitle:
+        totalDividasEmAberto > 0
+          ? `Dívidas em aberto: R$ ${totalDividasEmAberto.toLocaleString("pt-BR", {
+              minimumFractionDigits: 2,
+            })}`
+          : `${transacoesFiltradas.filter((t) => t.tipo === "despesa").length} lançamento(s)`,
+      changeType: "negative",
       icon: TrendingDown,
     },
     {
@@ -323,9 +328,9 @@ const Dashboard = () => {
       value: `R$ ${saldoPeriodo.toLocaleString("pt-BR", {
         minimumFractionDigits: 2,
       })}`,
-      change: "+29.7%",
-      changeType: "positive",
-      icon: TrendingUp,
+      subtitle: saldoPeriodo >= 0 ? "Saldo positivo" : "Saldo negativo",
+      changeType: saldoPeriodo >= 0 ? "positive" : "negative",
+      icon: saldoPeriodo >= 0 ? TrendingUp : TrendingDown,
     },
     {
       title: "Despesas/Receitas",
@@ -381,7 +386,7 @@ const Dashboard = () => {
                 <TabsTrigger value="semana" className="text-sm">
                   Semana
                 </TabsTrigger>
-                <TabsTrigger value="mês" className="text-sm">
+                <TabsTrigger value="mes" className="text-sm">
                   Mês
                 </TabsTrigger>
                 <TabsTrigger value="ano" className="text-sm">
