@@ -360,9 +360,9 @@ const Lembretes = () => {
                         </div>
                     )
                 ) : (
-                    <div className="grid md:grid-cols-[350px_1fr] gap-6">
-                        <Card>
-                            <CardContent className="p-4">
+                    <div className="grid md:grid-cols-[auto_1fr] gap-6 items-start">
+                        <Card className="w-fit max-w-full overflow-x-auto mx-auto md:mx-0">
+                            <CardContent className="p-3 sm:p-4">
                                 <Calendar
                                     mode="single"
                                     selected={selectedDate}
@@ -371,7 +371,7 @@ const Lembretes = () => {
                                     className="rounded-md border"
                                     modifiers={{
                                         hasReminder: (date) =>
-                                            lembretes.some(l => l.data === date.toISOString().split('T')[0])
+                                            lembretes.some(l => l.data === formatLocalYMD(date))
                                     }}
                                     modifiersStyles={{
                                         hasReminder: {
